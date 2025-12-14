@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Productos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list-header>
+    <ion-label>Categorias</ion-label>
+  </ion-list-header>
+  @for (category of categories; track $index) {
+    <ion-chip color="secondary" [routerLink]="['/category', category.name]">
+      <ion-icon [name]="category.icon" color="primary"></ion-icon>
+      <ion-label>{{category.name}}</ion-label>
+    </ion-chip>
+  }
+  <ion-list-header>
+    <ion-label>Productos</ion-label>
+  </ion-list-header>
+  <ion-list>
+    @for (product of products; track product.id) {
+      <ion-item [routerLink]="['/product', product.id]">
+        <ion-thumbnail slot="start">
+          <img [src]="product.image" alt="{{ product.title}}">
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ product.title }}</h2>
+        </ion-label>
+        <ion-badge color="secondary">{{ product.price | currency }}</ion-badge>
+      </ion-item>  
+    }
+  </ion-list>
+</ion-content>
